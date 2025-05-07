@@ -4,7 +4,7 @@ Ejemplo real de Morpho rhodopteron | Referencia con cuadrícula utilizada
 -- | --
   |  
 
-<h2><span>🛠️ Implementación técnica</span></h2><h3><span>Vertex Buffer (Malla creada manualmente)</span></h3><p><span>El siguiente código ejemplifica cómo fueron introducidos los vértices directamente al Diligent Engine:</span></p><pre><code><span>void Tutorial03_Texturing::CreateVertexBuffer()
+<h2><span>Implementación técnica</span></h2><h3><span>Vertex Buffer (Malla creada manualmente)</span></h3><p><span>El siguiente código ejemplifica cómo fueron introducidos los vértices directamente al Diligent Engine:</span></p><pre><code><span>void Tutorial03_Texturing::CreateVertexBuffer()
 {
     struct Vertex { float3 pos; float2 uv; };
 
