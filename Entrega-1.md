@@ -103,9 +103,16 @@ void Tutorial03_Texturing::CreateIndexBuffer()
 
 ## Lecciones aprendidas
 
-* Utilizar **rejillas como referencia visual** simplifica la precisión del modelado manual.
-* Para objetos simples y estáticos, modelar directamente en código puede ser más eficiente que importar desde herramientas externas.
+* Utilizar rejillas como referencia visual simplifica la precisión del modelado manual.
 * Ajustar configuraciones del pipeline desactivando el culling lo cual facilita el uso simétrico de geometría.
+
+---
+
+## Problemas encontrados
+* Desarollar el mapa de texturas consistente cuando se tenga que determinar para las alas ya que como estas hechas de triangulos que no son iguales o equitativos la froma de ponerle el mapa de textura requiere un trabajo extra
+* Separar cada objeto y no solo hacer uno grande el cual es el estado actual del objeto.
+* Ver como hace el objeto 3D con vectores manteniendo el realismo
+* Incorporar el movimiento de cada parte
 
 ---
 
