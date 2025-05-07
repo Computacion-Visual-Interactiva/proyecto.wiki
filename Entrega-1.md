@@ -38,7 +38,7 @@ La solución final exitosa implicó diseñar manualmente vértice por vértice, 
 * **Resultado exitoso (malla final)**
 
   ![Calculo](https://github.com/user-attachments/assets/780a19b3-2721-459c-9ce3-78f3871b1fb6)
-
+  ![resutlado de malla](https://github.com/user-attachments/assets/1507d0b3-1081-4d1b-8839-02570230083a)
 
 ---
 
