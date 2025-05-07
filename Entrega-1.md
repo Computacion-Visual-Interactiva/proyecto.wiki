@@ -1,8 +1,7 @@
 
 <!--StartFragment--><h2 data-pm-slice="1 1 []"><span>Inspiración: </span><span><em>Morpho rhodopteron</em></span></h2><p><span>La mariposa </span><span><strong>Morpho rhodopteron</strong></span><span> destaca por la belleza única de sus alas translúcidas y brillantes, que muestran tonalidades iridiscentes que han servido como inspiración para este proyecto.</span></p><p><span>A continuación, se presenta una referencia visual:</span></p>
-Ejemplo real de Morpho rhodopteron | Referencia con cuadrícula utilizada
--- | --
-  |  
+![Referencias](https://github.com/user-attachments/assets/49cfb34d-49a0-4e49-a507-0b043d81d120)
+
 
 <h2><span>Implementación técnica</span></h2><h3><span>Vertex Buffer (Malla creada manualmente)</span></h3><p><span>El siguiente código ejemplifica cómo fueron introducidos los vértices directamente al Diligent Engine:</span></p><pre><code><span>void Tutorial03_Texturing::CreateVertexBuffer()
 {
