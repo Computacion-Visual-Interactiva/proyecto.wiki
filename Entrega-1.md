@@ -3,6 +3,15 @@
 ![Referencias](https://github.com/user-attachments/assets/49cfb34d-49a0-4e49-a507-0b043d81d120)
 
 
+<!--StartFragment--><h2 data-pm-slice="1 3 []"><span>strategias de modelado exploradas</span></h2><p><span>Se exploraron varias estrategias para obtener una representación adecuada de las alas y la estructura general:</span></p><h3><span>1. Curvas Bézier mediante la fórmula de Brize</span></h3><p><span>Inicialmente, se intentó modelar las curvas naturales de las alas utilizando una adaptación de la fórmula de Brize (similar al método utilizado para simular pasto en GPU Gems Capítulo 7). Sin embargo, aunque teóricamente válida, esta solución presentó problemas para seguir correctamente la silueta, produciendo resultados visualmente inadecuados.</span></p>
+Resultado con Curvas Bézier
+--
+ 
+
+<!--EndFragment-->
+</body>
+</html>
+
 <h2><span>Implementación técnica</span></h2><h3><span>Vertex Buffer (Malla creada manualmente)</span></h3><p><span>El siguiente código ejemplifica cómo fueron introducidos los vértices directamente al Diligent Engine:</span></p><pre><code><span>void Tutorial03_Texturing::CreateVertexBuffer()
 {
     struct Vertex { float3 pos; float2 uv; };
