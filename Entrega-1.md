@@ -1,6 +1,6 @@
 ## Inspiración: Morpho rhodopteron
 
-La mariposa **Morpho rhodopteron** destaca por la belleza única de sus alas translúcidas y brillantes, la siguiente foto esta sirviendo como inspiración para este proyecto.
+La mariposa **Morpho rhodopteron** es una especie endémica de Colombia, que habita en Magdalena y Cesar principalmente, viviendo en los bosques húmedos de la Sierra Nevada. Es una especie translucida y brillante, poco frecuente de observar, que se encuentra en peligro de extinción. Sus alas son redondeadas, con bordes irregulares y antenas largas. La siguiente foto esta siendo utilizada como inspiración para este proyecto.
 
 ### Referencia visual
 
