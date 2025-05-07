@@ -1,6 +1,6 @@
 ## Inspiración: Morpho rhodopteron
 
-La mariposa **Morpho rhodopteron** destaca por la belleza única de sus alas translúcidas y brillantes, que muestran tonalidades iridiscentes, sirviendo como inspiración para este proyecto.
+La mariposa **Morpho rhodopteron** destaca por la belleza única de sus alas translúcidas y brillantes, la siguiente foto esta sirviendo como inspiración para este proyecto.
 
 ### Referencia visual
 
@@ -10,17 +10,18 @@ La mariposa **Morpho rhodopteron** destaca por la belleza única de sus alas tra
 
 ---
 
-## 🔍 Estrategias de modelado exploradas
+## Estrategias de modelado exploradas
 
 Se exploraron varias estrategias para representar adecuadamente las alas y la estructura general:
 
 ### 1. Curvas Bézier mediante la fórmula de Brize
 
-Se intentó modelar las curvas naturales de las alas usando una adaptación de la fórmula de Brize (similar al método usado para simular pasto en GPU Gems Capítulo 7). Aunque válida teóricamente, esta solución presentó problemas visuales significativos.
+Se intentó modelar las curvas naturales de las alas usando una adaptación de la fórmula de Brize similar al método usado para simular pasto en GPU Gems Capítulo 7. Aunque válida teóricamente, esta solución presentó problemas visuales significativos.
 
 * **Resultado con Curvas Bézier**
 
-  ![Resultado Bézier](ruta-a-resultado-bezier.jpg)
+  ![Resultado con Curvas Bézier](https://github.com/user-attachments/assets/d8e90a7e-cd0b-4996-8755-c4d5bfaaf13d)
+  ![Resultado con Curvas Bézier 3d](https://github.com/user-attachments/assets/e894f387-13ff-43d8-9cda-645caf386f78)
 
 ### 2. Modelado con geometría básica (cubos y cuadrados)
 
@@ -28,19 +29,20 @@ Esta aproximación resultó rápida, pero produjo formas demasiado rígidas, ale
 
 * **Resultado con geometría básica**
 
-  ![Resultado geometría básica](ruta-a-resultado-geometria.jpg)
+  ![Resultado geometría básica](https://github.com/user-attachments/assets/c919e41b-e1b6-40fb-86ae-5e61c93f5bcc)
 
-### 3. Modelado vértice por vértice con rejilla ✅
+### 3. Modelado vértice por vértice con rejilla
 
 La solución final exitosa implicó diseñar manualmente vértice por vértice, usando una cuadrícula como referencia visual. Cada punto fue calculado cuidadosamente y transcrito directamente al código del motor gráfico.
 
 * **Resultado exitoso (malla final)**
 
-  ![Malla final](ruta-a-malla-final.jpg)
+  ![Calculo](https://github.com/user-attachments/assets/780a19b3-2721-459c-9ce3-78f3871b1fb6)
+
 
 ---
 
-## 🛠️ Implementación técnica
+## Implementación técnica
 
 ### Vertex Buffer (Malla creada manualmente)
 
@@ -99,15 +101,15 @@ void Tutorial03_Texturing::CreateIndexBuffer()
 
 ---
 
-## 🎯 Lecciones aprendidas
+## Lecciones aprendidas
 
 * Utilizar **rejillas como referencia visual** simplifica la precisión del modelado manual.
 * Para objetos simples y estáticos, modelar directamente en código puede ser más eficiente que importar desde herramientas externas.
-* Ajustar configuraciones del pipeline gráfico (por ejemplo, desactivar culling) facilita el uso simétrico de geometría.
+* Ajustar configuraciones del pipeline desactivando el culling lo cual facilita el uso simétrico de geometría.
 
 ---
 
-## 🚀 Próximos pasos
+## Próximos pasos
 
 * Realizar una simetría exacta de la geometría existente.
 * Implementar texturas detalladas para reflejar la belleza natural de la especie real.
