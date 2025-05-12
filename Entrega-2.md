@@ -37,3 +37,46 @@ namespace Butterfly {
     constexpr Uint32 ButterflyIndexCount = sizeof(ButterflyIndices) / sizeof(Uint32);
 }
 ```
+## Control y movimiento de la cámara
+Anteriormente, la interacción con la cámara era limitada y no permitía un movimiento natural por la escena. Se implementaron controles de cámara para permitir el movimiento libre y la exploración del entorno en 3D utilizando controles estándar (W, A, S, D para desplazarse, ratón para mirar alrededor).
+
+Implementación técnica:
+
+* Se utilizó la clase FirstPersonCamera del motor gráfico Diligent.
+* Las actualizaciones de la cámara se integraron directamente en el ciclo de renderizado (método Update).
+* Se actualiza la matriz de vista-proyección en tiempo real para asegurar una respuesta natural a la interacción del usuario.
+
+```
+void Tutorial03_Texturing::Update(double CurrTime, double ElapsedTime)
+{
+    m_Camera.Update(m_InputController, static_cast<float>(ElapsedTime));
+
+    const auto SurfT = GetSurfacePretransformMatrix(float3{0, 0, 1});
+    m_WorldViewProj = m_Camera.GetViewMatrix() * SurfT * m_Camera.GetProjMatrix();
+}
+```
+
+## Generación y renderizado del cielo
+El proyecto anteriormente carecía de un contexto ambiental, haciendo que la mariposa se viera aislada y poco realista en un espacio vacío. Se implementó un cielo utilizando una imagen panorámica (equirectangular) para crear un fondo realista e inmersivo.
+
+* Se utilizó un triángulo que cubre toda la pantalla (full-screen triangle) para proyectar eficientemente la imagen panorámica como fondo.
+* Se crearon shaders específicos SkySphere.hlsl que mapean correctamente la imagen equirectangular.
+* Se calculó una matriz de vista-proyección invertida sin traslación para mantener el cielo estático respecto a los movimientos de la cámara, dando una sensación realista de distancia.
+
+### Aspectos clave del shader:
+```
+// Shader de vértices 
+float4 VSMain(uint vertexID : SV_VertexID) : SV_POSITION {
+    float2 pos = float2((vertexID << 1) & 2, vertexID & 2);
+    float4 projectedPos = mul(float4(pos * 2 - 1, 0, 1), CB.InvRotProj);
+    return projectedPos;
+}
+
+// Shader de píxeles 
+
+float4 PSMain(...) : SV_TARGET {
+    float3 direccion = normalize(worldPosition.xyz);
+    float2 uv = direccionAUV(direccion);
+    return SkyTex.Sample(Sampler, uv);
+}
+```
