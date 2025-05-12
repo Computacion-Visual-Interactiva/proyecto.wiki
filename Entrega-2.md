@@ -22,4 +22,18 @@ Automatizar y simplificar el proceso de convertir archivos .obj El script de Pyt
 
 ###Ejemplo de estructura generada:
 
-` `
+```
+namespace Butterfly {
+    constexpr float ButterflyVerts[] = {
+        // coordenadas de vértices (x, y, z), coordenadas de textura (u, v)
+        0.5f, 0.3f, 0.0f,   0.0f, 1.0f,
+        ...
+    };
+
+    constexpr Uint32 ButterflyIndices[] = {
+        0, 1, 2, 2, 3, 0, ...
+    };
+
+    constexpr Uint32 ButterflyIndexCount = sizeof(ButterflyIndices) / sizeof(Uint32);
+}
+```
