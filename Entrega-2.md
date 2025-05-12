@@ -82,7 +82,6 @@ float4 PSMain(...) : SV_TARGET {
 ![Resutlado 2](https://github.com/user-attachments/assets/c3756e03-003a-4fd6-ad6d-fbe310d4f446)
 ![Resutlado 3](https://github.com/user-attachments/assets/40ad4d50-fd88-4760-b4cd-d74ff1c84dae)
 
-Estas mejoras contribuyeron significativamente al resultado visual final, ofreciendo una escena más atractiva, realista y técnicamente sólida.
 
 
 
