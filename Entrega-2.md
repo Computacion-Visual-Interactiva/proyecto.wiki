@@ -1,5 +1,5 @@
 ## Introducción
-Este documento describe de forma detallada los cambios recientes realizados para mejorar la calidad visual, la funcionalidad y la interacción del proyecto gráfico actual. Los cambios se centran principalmente en:
+Para esta entrega hubo mejorar significativamente la calidad visual, la funcionalidad y la interacción del proyecto gráfico actual. Los principales aspectos abordados incluyen:
 
 * Reemplazo del modelo de la mariposa
 * Conversión del modelo OBJ mediante Python
@@ -8,19 +8,17 @@ Este documento describe de forma detallada los cambios recientes realizados para
 
 ## Reemplazo del modelo de la mariposa
 
-El modelo anterior de la mariposa carecía de detalle visual, lo que afectaba el realismo de la escena. Para solucionar esto, se incorporó un modelo más detallado.
+El modelo inicial de la mariposa presentaba limitaciones visuales significativas que afectaban directamente el realismo de la escena. Algunas irregularidades, como vértices mal calculados que generaban áreas con una textura blanca, afectaban negativamente la presentación visual.
 
 ![Modelo Inicial](https://github.com/user-attachments/assets/53037a93-eabf-45a4-b1c1-8b98f5cd630b)
 
-Se puede denotar que alguno de los vértices no quedaron bien calculados por lo que se pueden ver las partes blancas, esto se puede deber al cambio de referencia para generar los vértices y el que se esta usando para las texturas.
-
-Esto se mejoro haciendo uso de la herramienta: https://www.meshy.ai/workspace el cual genero el vertice, sus indices y las coordenadas de textura, lo cual fue generado en un archivo (.obj) y con un codigo de python se genero un archivo hpp (butterfly_verts.hpp) con la lista de vertice y indice. Ahora el modelo se carga de vértices e índices desde el archivo hpp.
+Para resolver este problema se optó por generar un nuevo modelo utilizando la herramienta [Meshy.ai](https://www.meshy.ai/workspace). Esta plataforma permitió obtener un modelo mucho más detallado, generando automáticamente los vértices, índices y coordenadas de textura basado en la imagen. El resultado se exportó como un archivo OBJ que, mediante un script personalizado de Python, fue transformado en un archivo de cabecera (.hpp) llamado butterfly_verts.hpp. Esta nueva estructura permitió cargar los datos directamente en el motor gráfico, resultando en una integración más eficiente y una notable mejora visual.
 
 ## Conversión del modelo OBJ con Python
 
-Automatizar y simplificar el proceso de convertir archivos .obj El script de Python lee posiciones de vértices y coordenadas de textura del archivo .obj este procesa esta información generando un archivo .hpp estructurado con arrays que el motor gráfico puede consumir directamente el resultado es un archivo fácil de incorporar al código del proyecto.
+Se hizo un script de Python que sirvio para simplificar y agilizar el proceso de incorporación del modelo al proyecto. El script desarrollado lee y extrae la información esencial del archivo OBJ como  las posiciones de vértices y coordenadas de textura, procesándola para generar automáticamente un archivo .hpp bien estructurado. Este archivo contiene arrays estáticos y constantes  que en diligent engine puede utilizar directamente, optimizando significativamente el flujo de trabajo.
 
-###Ejemplo de estructura generada:
+### Ejemplo de estructura generada:
 
 ```
 namespace Butterfly {
@@ -38,7 +36,7 @@ namespace Butterfly {
 }
 ```
 ## Control y movimiento de la cámara
-Anteriormente, la interacción con la cámara era limitada y no permitía un movimiento natural por la escena. Se implementaron controles de cámara para permitir el movimiento libre y la exploración del entorno en 3D utilizando controles estándar (W, A, S, D para desplazarse, ratón para mirar alrededor).
+En la versión anterior del proyecto, la cámara no tenia movimiento que impedían una exploración del entorno 3D. Para desarollar este feature se implementó una nueva mecánica de cámara utilizando la clase FirstPersonCamera del motor gráfico Diligent. Esta implementación permite desplazarse libremente usando controles estándar como las teclas W, A, S, D para el movimiento y el ratón para controlar la direccion. La matriz de vista-proyección se actualiza en tiempo real, facilitando una interacción más intuitiva y realista:
 
 Implementación técnica:
 
@@ -57,11 +55,9 @@ void Tutorial03_Texturing::Update(double CurrTime, double ElapsedTime)
 ```
 
 ## Generación y renderizado del cielo
-El proyecto anteriormente carecía de un contexto ambiental, haciendo que la mariposa se viera aislada y poco realista en un espacio vacío. Se implementó un cielo utilizando una imagen panorámica (equirectangular) para crear un fondo realista e inmersivo.
+Previamente, la escena carecía de un entorno ambiental adecuado, lo que provocaba que la mariposa apareciera aislada y poco realista. Para proporcionar una vista mas inmersiva, se agregó un cielo usando una imagen panoramica.
 
-* Se utilizó un triángulo que cubre toda la pantalla (full-screen triangle) para proyectar eficientemente la imagen panorámica como fondo.
-* Se crearon shaders específicos SkySphere.hlsl que mapean correctamente la imagen equirectangular.
-* Se calculó una matriz de vista-proyección invertida sin traslación para mantener el cielo estático respecto a los movimientos de la cámara, dando una sensación realista de distancia.
+Este fondo ambiental fue implementado utilizando una técnica eficiente basada en un triángulo que cubre la totalidad de la pantalla full-screen triangle. Shaders específicos (SkySphere.hlsl) se encargan de mapear correctamente la imagen panorámica sobre el fondo, utilizando una matriz de vista-proyección invertida para mantener el cielo estático en relación con la cámara y ofrecer así una sensación realista de distancia y profundidad:
 
 ### Aspectos clave del shader:
 ```
@@ -80,3 +76,13 @@ float4 PSMain(...) : SV_TARGET {
     return SkyTex.Sample(Sampler, uv);
 }
 ```
+
+## Resultado Final
+![Resutlado 1](https://github.com/user-attachments/assets/eaead93e-6b82-4f3d-ba14-d7c224305626)
+![Resutlado 2](https://github.com/user-attachments/assets/c3756e03-003a-4fd6-ad6d-fbe310d4f446)
+![Resutlado 3](https://github.com/user-attachments/assets/40ad4d50-fd88-4760-b4cd-d74ff1c84dae)
+
+Estas mejoras contribuyeron significativamente al resultado visual final, ofreciendo una escena más atractiva, realista y técnicamente sólida.
+
+
+
