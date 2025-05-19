@@ -142,6 +142,7 @@ World = </span><span><span class="hljs-built_in">MakeWorld</span></span><span>(p
 <hr data-start="4470" data-end="4473" class="">
 <h2 data-start="4475" data-end="4502" class="">6. Parámetros calibrados</h2>
 <div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+
 Parámetro | Valor | Justificación
 -- | -- | --
 kRadius | 6 u | Circulación amplia y legible.
