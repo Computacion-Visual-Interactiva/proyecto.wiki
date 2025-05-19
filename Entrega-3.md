@@ -170,3 +170,9 @@ PIVOT_X | 0.02 u | Bisagra realista visualmente.
 <p data-start="5612" data-end="5738" class=""><strong data-start="5612" data-end="5627">Rendimiento</strong>: Solo se realiza un <code data-start="5648" data-end="5659">draw-call</code>, con un buffer y un vertex shader simples. La animación es <code data-start="5719" data-end="5725">O(1)</code> por vértice.</p></li></ul><!--EndFragment-->
 </body>
 </html>
+
+
+## 8 Resultado
+
+https://github.com/user-attachments/assets/30773287-e2a7-4c9d-b8a3-1d8c9f86aa2a
+
